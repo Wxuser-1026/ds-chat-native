@@ -27,14 +27,12 @@ jobs:
 
       - name: 生成工程
         run: |
-          cd DSChatNative
           xcodegen generate
           ls -la
 
       - name: 编译（无签名）
         run: |
           set -euo pipefail
-          cd DSChatNative
           xcodebuild -project DSChatNative.xcodeproj \
             -scheme DSChatNative \
             -configuration Release \
@@ -74,7 +72,7 @@ jobs:
           cp "$T/profile.mobileprovision" \
              "$HOME/Library/MobileDevice/Provisioning Profiles/c500e21f-fa12-4b33-a5b8-48dfb69dcb06.mobileprovision"
 
-          APP="$(find DSChatNative/build -name 'DSChatNative.app' -maxdepth 7 | head -1)"
+          APP="$(find build -name 'DSChatNative.app' -maxdepth 7 | head -1)"
           test -n "$APP" || { echo "::error::没找到 .app"; exit 1; }
           echo "APP=$APP"
 
